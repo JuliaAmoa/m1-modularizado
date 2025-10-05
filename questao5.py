@@ -1,5 +1,8 @@
 from typing import Tuple
-from utils import eh_bisexto, leia_int
+from utils import leia_int
+
+def anoB (ano):
+    return (ano % 4 == 0 and ano % 100 != 0) or (ano % 400 == 0)
 
 def data_valida(dia: int, mes: int, ano: int) -> bool:
     """Verifica se a data é válida considerando meses e ano bissexto."""
@@ -10,8 +13,12 @@ def data_valida(dia: int, mes: int, ano: int) -> bool:
     if mes in (4, 6, 9, 11):
         return dia <= 30
     if mes == 2:
-        return dia <= (29 if eh_bisexto(ano) else 28)
-    return False
+        if anoB(ano):
+            return dia <= 29
+        else:
+            return dia <= 28
+    else:
+        return False
 
 def executar() -> None:
     """Interativo: lê dia, mês e ano e informa validade."""
