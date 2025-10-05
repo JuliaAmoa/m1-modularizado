@@ -19,7 +19,3 @@ def leia_int(prompt: str) -> int:
 def percentual_para_str(p: float) -> str:
     """Retorna porcentagem formatada como 'X%' sem casas decimais."""
     return f"{p * 100:.0f}%"
-
-def eh_bisexto(ano: int) -> bool:
-    """Retorna True se o ano for bissexto."""
-    return (ano % 4 == 0 and ano % 100 != 0) or (ano % 400 == 0)
